@@ -1,0 +1,24 @@
+{
+  "schema": "supela-epistemic-manifest/1.0",
+  "generated_at_utc": "2026-12-06T23:38:03.038858+00:00",
+  "files": {
+    "LICENSE": "93ea6366f285cb56a365fb7e98e39ad23ffa8f4be7d481a857cd99bb511f4399",
+    ".gitignore": "0582e569e53d147e6041f66411a6d28b0b31cfab98f0020d213dfe277d97580e",
+    "README.md": "b08b2711e76e3eb96bcc4510ee1dc7d8abf572fb495d2f0686f99c3c37e26d69",
+    "CITATION.cff": "360b2282b4a3fd8eacc5fcb5f46715fe5ba9b1f854c7584f59737243ea345649",
+    ".zenodo.json": "54fd8aaffbac5df56dd8204e7c48c89ed3e4d544fc503ab50bc6ffb7af835e25",
+    "citation.bib": "c6860976d94f7621db2fb5163bb5073b432aac0c733a632fc678b41a519b2142",
+    "orcid_works_v3.json": "c4ef6d5b30dd794672b5dd062dc4d40ed16354251ec8baadeae6a9fa5bf24c71",
+    ".github/workflows/ci.yml": "12907eeba3d340262e931eaf2b5648fc0257c751c989f0dadccc00c7437a0f77",
+    "VERIFICATION_REPORT.md": "56f57b8b01df030eabb8a1c34233e9bc118a39efda2839b31817f83791b4d837",
+    "docs/REGISTRE_CE.md": "fa98513c118bd49ea77daefb9f2ec6f2443b6d3720115eacbc5a54b841e05d4f",
+    "scripts/verify_reproduction_protocol.py": "2e3931de8458f7c4054b938d90f7f6ae3f4f598532a0b33b874bd4d0b0975b9e",
+    "engine/__init__.py": "e59b438c27cd9d09d016b8b29ee7cefc80894cc999567758eea6b748b4bfc439",
+    "engine/epistemic_graph.py": "179f0db3b6d51e921a8772778253e19e392404667b550999b40e9db13c42ca8f",
+    "engine/crosswalk_adapter.py": "99ea5dd99b03108c40f404a9b111b39b369fa624fc8a64e0b49806435da047fd",
+    "tests/__init__.py": "5884948f541694f09043ef0515642b91eec4ab864823ededd91307b17db933e7",
+    "tests/test_epistemic_graph.py": "5454fda9043512ecc6c9dc859d8e58c27bfe9b9d732ab75b9ad7d0698db4951d",
+    "tests/test_crosswalk_ce002.py": "912fb4940b8236e90bda6aa5ecb9d4a100922fd024f4129525a23a25d66783f5"
+  },
+  "bundle_sha256": "1236b89a5deeb0daf5b9ba198a6f9f7282fd8ecb15c5cd4a14458d01891b3f2c"
+}

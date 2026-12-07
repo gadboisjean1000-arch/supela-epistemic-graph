@@ -1,0 +1,11 @@
+{
+  "schema": "supela-rfc3161-anchor/1.0",
+  "bundle_sha256": "1236b89a5deeb0daf5b9ba198a6f9f7282fd8ecb15c5cd4a14458d01891b3f2c",
+  "tsa_url": "https://freetsa.org/tsr",
+  "gen_time_utc": "2026-12-06T23:38:03Z",
+  "serial_number": "0x0B1F9B5F",
+  "nonce": "0xB8C2D05B192CFFAE",
+  "cms_signature_verified": true,
+  "github_push_executed": false,
+  "note": "Prouve existence/int\u00e9grit\u00e9 \u00e0 la date, pas validit\u00e9 logique ni conformit\u00e9 externe."
+}

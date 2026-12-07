@@ -1,0 +1,52 @@
+{
+  "title": "Supela Epistemic Graph (v0.1.0-draft): Clause-Based B-Hypergraph Engine (CE-001), Decoupled Crosswalk Adapter (CE-002) & Mutation Verification Protocol",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "0.1.0-draft",
+  "publication_date": "2026-12-06",
+  "creators": [
+    {
+      "name": "Gadbois, Jean-François",
+      "affiliation": "Supela K Omega",
+      "orcid": "0009-0001-5361-6795"
+    }
+  ],
+  "description": "<p>Supela Epistemic Graph (<code>v0.1.0-draft</code>) is a zero-dependency Python 3.12 stdlib epistemic engine implementing a B-hypergraph of justification clauses for counter-examples <strong>CE-001</strong> (incidence propagation and recalculation over remaining admissible clauses) and <strong>CE-002</strong> (strict separation between OPA controller checks and epistemic system compliance).</p><p><strong>Epistemic status:</strong> <code>CE-001</code> &amp; <code>CE-002</code> conceptually <code>SCELLÉ</code>; local suite <code>PASS_CODE_LOCAL_RAPPORTÉ</code> (18/18 tests, <code>MUT-CE001</code> &amp; <code>MUT-CE002</code> killed); independent reproduction <code>NON ÉTABLIE</code>; external targets (<code>engine/crosswalk.py</code>, <code>Valide</code>) <code>NON APPLIQUÉ</code> / <code>NON ÉTABLI</code>.</p>",
+  "keywords": [
+    "Supela",
+    "B-Hypergraph",
+    "CE-001",
+    "CE-002",
+    "Fail-Closed",
+    "Mutation Testing",
+    "RFC 3161",
+    "Epistemic Integrity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-epistemic-graph",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/Supela-K3-Omega",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/omega-zero-4d",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-aims-audit",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

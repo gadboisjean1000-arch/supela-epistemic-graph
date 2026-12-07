@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+title: "Supela Epistemic Graph (v0.1.0-draft): Clause-Based B-Hypergraph Engine (CE-001), Decoupled Crosswalk Adapter (CE-002) & Mutation Verification Protocol"
+message: "If you use this epistemic graph engine, CE-001/CE-002 counter-example registry, or mutation protocol in academic, institutional, or engineering work, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Gadbois"
+    given-names: "Jean-François"
+    orcid: "https://orcid.org/0009-0001-5361-6795"
+    affiliation: "Supela K Omega"
+version: "0.1.0-draft"
+date-released: "2026-12-06"
+license: "Apache-2.0"
+repository-code: "https://github.com/gadboisjean1000-arch/supela-epistemic-graph"
+url: "https://github.com/gadboisjean1000-arch/supela-epistemic-graph"
+abstract: >-
+  Pure Python 3.12 stdlib clause-based B-hypergraph epistemic engine implementing
+  counter-example invariants CE-001 (incidence propagation and local recalculation
+  over remaining admissible justifications instead of abusive status propagation)
+  and CE-002 (strict decoupling between OPA controller execution and epistemic
+  system validity via CrosswalkEpistemicAdapter). Includes deterministic Kahn
+  topological propagation, 4-valued status logic distinguishing CONTRADICTOIRE
+  from RÉFUTÉ, fail-closed CR-01..CR-05 verification with MUT-CE001/MUT-CE002
+  mutation testing, and an RFC 3161 timestamp anchor. Conceptual status:
+  CE-001/CE-002 SEALED; local execution: PASS_CODE_LOCAL_RAPPORTÉ (18/18 tests);
+  independent reproduction and external targets (engine/crosswalk.py, Valide):
+  UNESTABLISHED / UNAPPLIED.
+keywords:
+  - "supela"
+  - "epistemic-graph"
+  - "b-hypergraph"
+  - "ce-001"
+  - "ce-002"
+  - "fail-closed"
+  - "mutation-testing"
+  - "rfc-3161"
+  - "epistemic-integrity"
+references:
+  - type: software
+    title: "Supela-K3-Omega: Formal Monolith, GDS = <D, O, A, gamma> Invariants, VR-Fractal-Omega & Executable CI Proofs"
+    authors:
+      - family-names: "Gadbois"
+        given-names: "Jean-François"
+        orcid: "https://orcid.org/0009-0001-5361-6795"
+    repository-code: "https://github.com/gadboisjean1000-arch/Supela-K3-Omega"
+    license: "Apache-2.0"
+  - type: software
+    title: "Supela Ω-ZERO · Local–Cloud–4D: Formal Fail-Closed Governance Engine, Rust Guard Kernel, OPA Rego v1 Policies & ORCID Theses Framework"
+    authors:
+      - family-names: "Gadbois"
+        given-names: "Jean-François"
+        orcid: "https://orcid.org/0009-0001-5361-6795"
+    repository-code: "https://github.com/gadboisjean1000-arch/omega-zero-4d"
+    license: "Apache-2.0"
+  - type: software
+    title: "Supela AIMS Audit (v0.6.3-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
+    authors:
+      - family-names: "Gadbois"
+        given-names: "Jean-François"
+        orcid: "https://orcid.org/0009-0001-5361-6795"
+    repository-code: "https://github.com/gadboisjean1000-arch/supela-aims-audit"
+    license: "Apache-2.0"

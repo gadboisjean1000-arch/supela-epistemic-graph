@@ -1,0 +1,38 @@
+name: CR-01..CR-05 Epistemic Verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-cr01-cr05:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.16
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+
+      - name: Run CR-01..CR-05 protocol (including MUT-CE001 & MUT-CE002)
+        run: |
+          python3 scripts/verify_reproduction_protocol.py --operator "github_actions_ci"
+
+      - name: Verify canonical SHA-256 manifest
+        run: |
+          python3 -c '
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path("MANIFEST_EPISTEMIC.sha256.json").read_text(encoding="utf-8"))
+          lines = []
+          for rel, expected in sorted(manifest["files"].items()):
+              actual = hashlib.sha256(Path(rel).read_bytes()).hexdigest()
+              assert actual == expected, f"Mismatch {rel}: {actual} != {expected}"
+              lines.append(f"{rel}:{actual}\n")
+          bundle = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+          assert bundle == manifest["bundle_sha256"], f"Bundle mismatch: {bundle}"
+          print(f"MANIFEST OK: {len(lines)} files, bundle_sha256={bundle}")
+          '
