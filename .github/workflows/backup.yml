@@ -1,0 +1,66 @@
+name: Backup
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly bundle. The copy stays on GitHub; it is not an off-site backup.
+    - cron: "11 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  backup-and-restore:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Artifact upload needs this scope. Job permissions replace the workflow set.
+      actions: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Bundle all refs, checksum, and restore test
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          ORIGIN_REF: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if git symbolic-ref -q HEAD >/dev/null; then
+            echo "HEAD must stay detached so refs/heads can be updated." >&2
+            exit 1
+          fi
+          git fetch --prune origin "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
+          default_branch="${DEFAULT_BRANCH}"
+          git symbolic-ref HEAD "refs/heads/${default_branch}"
+          origin_head="$(git rev-parse "refs/heads/${default_branch}")"
+          bundle="supela-epistemic-graph.bundle"
+          git bundle create "${bundle}" --all
+          sha256sum "${bundle}" > "${bundle}.sha256"
+          sha256sum -c "${bundle}.sha256"
+          git bundle verify "${bundle}"
+          rm -rf restore-test
+          git clone "${bundle}" restore-test
+          restore_head="$(git -C restore-test rev-parse HEAD)"
+          echo "origin/${default_branch} ${origin_head}"
+          echo "restore HEAD ${restore_head}"
+          test "${restore_head}" = "${origin_head}"
+          if [ -n "${ORIGIN_REF}" ] && git show-ref --verify --quiet "refs/heads/${ORIGIN_REF}"; then
+            source_tip="$(git rev-parse "refs/heads/${ORIGIN_REF}")"
+            restore_tip="$(git -C restore-test rev-parse "origin/${ORIGIN_REF}")"
+            echo "ref ${ORIGIN_REF} source ${source_tip} restore ${restore_tip}"
+            test "${source_tip}" = "${restore_tip}"
+          fi
+
+      - name: Upload bundle and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: git-bundle
+          path: |
+            supela-epistemic-graph.bundle
+            supela-epistemic-graph.bundle.sha256
+          retention-days: 90
+          if-no-files-found: error
