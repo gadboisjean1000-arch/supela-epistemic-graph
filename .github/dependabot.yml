@@ -1,0 +1,7 @@
+# Ecosystems actually present. Python is stdlib-only: no pip, npm, or cargo manifest.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
