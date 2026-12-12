@@ -9,13 +9,23 @@
 
 « Le non-dit est complément. » La dualité Dit / Non-Dit doit préserver l'information retenue sans la transformer automatiquement en preuve ni en autorité. L'obstruction détectée doit être conservée, et le sas ne doit pas promouvoir une transition non admissible. Cette section résume l'intention ; le texte brut de la conversation reste distinct et n'est pas remplacé par cette normalisation.
 
-## 2. Modèle candidat
+## 2. Modèle candidat et définition corrigée de l'orthogonalité
 
-Soit un fibré différentiable `pi: E -> B` et une connexion d'Ehresmann `TE = H ⊕ V`, `V = ker(d pi)`. Cette somme est **directe**, pas nécessairement orthogonale. Une métrique doit être choisie explicitement avant de parler de `H = V^perp`.
+### 2.1 Définition mathématique stricte
 
-Pour un **espace d'information distinct** `K` de dimension finie, muni d'un produit scalaire, choisir un sous-espace fermé `D` représentant les contenus explicitement formulés. Alors `K = D ⊕ D^perp` et, pour `psi in K`, `psi = P_D psi + (Id-P_D)psi`, avec `||psi||² = ||P_D psi||² + ||(Id-P_D)psi||²`. Cette identité est une propriété de la représentation choisie, **pas** une conservation de l'information sémantique ni une identité d'entropies de Shannon ou von Neumann.
+Dans un espace préhilbertien `K` muni d'un produit scalaire `<.,.>`, deux vecteurs `u,v` sont orthogonaux si et seulement si `<u,v>=0`. Pour un sous-espace `D`, son orthogonal est `D^perp = {v in K : <v,d>=0 pour tout d in D}`. Si `K` est un espace de Hilbert et `D` est fermé (en particulier en dimension finie), alors `K = D ⊕ D^perp`, et chaque `psi` admet une décomposition unique `psi = P_D psi + (Id-P_D)psi`, avec `||psi||² = ||P_D psi||² + ||(Id-P_D)psi||²`. La projection orthogonale dépend du produit scalaire choisi. Sans produit scalaire spécifié, l'expression « orthogonal » n'est pas définie.
 
-**Non-identités obligatoires :** `D^perp` n'est pas automatiquement `V`; `non-dit` n'est pas automatiquement `INCONNU`; `Q(x)=INCONNU` ne signifie pas `x in D^perp`. Un fait réfuté peut être dit ; une information tue peut être établie mais non divulguable. Aucun complément géométrique ne crée un droit de divulgation.
+**Exemple vérifiable :** dans `R²` euclidien, `D = span((1,0))`, `D^perp = span((0,1))`. Pour `psi=(3,4)`, `P_D psi=(3,0)` et le complément `(0,4)` ; `25=9+16`. Cela ne prouve rien sur la véracité des informations représentées par ces vecteurs.
+
+### 2.2 Complément géométrique ≠ orthogonalité automatique
+
+Soit un fibré différentiable `pi: E -> B` et une connexion d'Ehresmann `TE = H ⊕ V`, `V = ker(d pi)`. Cette somme est **directe**, pas nécessairement orthogonale. L'égalité `H = V^perp` ne peut être posée qu'après le choix d'une métrique riemannienne `g` telle que `g(h,v)=0` pour tout `h in H` et `v in V`. Même avec cette métrique, `H` n'est pas automatiquement intégrable.
+
+### 2.3 Complément informationnel : représentation, pas identité ontologique
+
+On peut **choisir** de représenter le Dit par un sous-espace `D` d'un espace d'information hilbertien `K` et le Non-Dit représenté par `D^perp`. Cette convention de modélisation n'établit pas que tout non-dit réel appartient à `D^perp`, ni que les informations sont sémantiquement indépendantes. L'orthogonalité algébrique ne garantit ni absence de contamination épistémique, ni confidentialité, ni absence de causalité. L'identité de Pythagore n'est pas une loi de conservation de l'information sémantique ni une additivité générale des entropies de Shannon ou von Neumann.
+
+**Non-identités obligatoires :** `D^perp` n'est pas automatiquement `V`; `non-dit` n'est pas automatiquement `INCONNU`; `Q(x)=INCONNU` ne signifie pas `x in D^perp`. Un fait réfuté peut être dit ; une information tue peut être établie mais non divulguable. Aucun complément géométrique ne crée un droit de divulgation. Les catégories `DIT`, `NON_DIT`, `INCONNU`, `CONFIDENTIEL` et `RÉFUTÉ` doivent être modélisées séparément, avec règles explicites de passage.
 
 ## 3. Obstruction et admission
 
