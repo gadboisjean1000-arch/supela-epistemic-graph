@@ -1,0 +1,19 @@
+name: SUP-FROB-01 invariant tests
+on:
+  push:
+    branches: [candidate/dual-information-frob-01]
+  pull_request:
+    paths:
+      - 'engine/sup_frob_01.py'
+      - 'tests/test_sup_frob_01.py'
+      - '.github/workflows/sup-frob-01.yml'
+jobs:
+  invariant-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run candidate tests
+        run: python -m unittest discover -s tests -p 'test_sup_frob_01.py' -v
