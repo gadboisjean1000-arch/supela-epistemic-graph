@@ -2,7 +2,7 @@
   "schema": "supela-epistemic-manifest/1.0",
   "generated_at_utc": "2026-12-09T22:53:22.716592+00:00",
   "files": {
-    ".github/workflows/ci.yml": "27e5c43adaeb1803d630f558b261a9f1b97e0aac3b122060fd0b181ca3d0be3c",
+    ".github/workflows/ci.yml": "c07e89e9ed8954a6fee9ff90347476e05a5393dc69b546131ff64ca6f6ce6d2d",
     ".gitignore": "0582e569e53d147e6041f66411a6d28b0b31cfab98f0020d213dfe277d97580e",
     ".zenodo.json": "54fd8aaffbac5df56dd8204e7c48c89ed3e4d544fc503ab50bc6ffb7af835e25",
     "CITATION.cff": "360b2282b4a3fd8eacc5fcb5f46715fe5ba9b1f854c7584f59737243ea345649",
@@ -20,5 +20,5 @@
     "tests/test_crosswalk_ce002.py": "912fb4940b8236e90bda6aa5ecb9d4a100922fd024f4129525a23a25d66783f5",
     "tests/test_epistemic_graph.py": "5454fda9043512ecc6c9dc859d8e58c27bfe9b9d732ab75b9ad7d0698db4951d"
   },
-  "bundle_sha256": "df3741f72d5f3025e856b06e4037352f73ffafcc1c85ef12713592653781a5d5"
+  "bundle_sha256": "23bf81a0a5b25131b0cdc85cb8235c49c32f130810ee2e8bdc9e6c50070f03a4"
 }
