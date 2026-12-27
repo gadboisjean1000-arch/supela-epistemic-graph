@@ -23,15 +23,39 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Reproduce scheduled attached HEAD
+        run: |
+          set -euo pipefail
+          # actions/checkout on schedule, push, and workflow_dispatch attaches
+          # HEAD to a local branch (`git checkout -B <branch>`). Pull requests
+          # leave HEAD detached, which hid the scheduled failure. Recreate the
+          # scheduled condition so this job exercises the same HEAD state.
+          sha="$(git rev-parse HEAD)"
+          git checkout -B backup-scheduled-head-repro "${sha}"
+          if ! git symbolic-ref -q HEAD >/dev/null; then
+            echo "Scheduled reproduction must attach HEAD to a local branch." >&2
+            exit 1
+          fi
+          echo "scheduled reproduction HEAD $(git symbolic-ref HEAD) ${sha}"
+
       - name: Bundle all refs, checksum, and restore test
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           ORIGIN_REF: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
+          # refs/heads can only be updated while HEAD is detached. Detach first
+          # when checkout left HEAD on a local branch, then keep the original
+          # detached-HEAD control.
+          if git symbolic-ref -q HEAD >/dev/null; then
+            git checkout --detach HEAD
+          fi
           if git symbolic-ref -q HEAD >/dev/null; then
             echo "HEAD must stay detached so refs/heads can be updated." >&2
             exit 1
+          fi
+          if git show-ref --verify --quiet refs/heads/backup-scheduled-head-repro; then
+            git branch -D backup-scheduled-head-repro
           fi
           git fetch --prune origin "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
           default_branch="${DEFAULT_BRANCH}"
